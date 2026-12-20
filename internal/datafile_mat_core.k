@@ -1,4 +1,4 @@
-namespace core;
+namespace datafile_mat_core;
 
 import std;
 

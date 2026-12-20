@@ -1,7 +1,7 @@
 namespace datafile_mat;
 
 import std;
-import .internal.core;
+import .internal.datafile_mat_core;
 
 struct MatArray {
     ok:            bool = false,
@@ -25,19 +25,19 @@ fn load_array(buf: const u8[:]) -> MatArray {
     if buf.len < 14 {
         return MatArray { ok: false, rc: 1, .. };
     }
-    if !core::has_mat_prefix(buf) {
+    if !datafile_mat_core::has_mat_prefix(buf) {
         return MatArray { ok: false, rc: 2, .. };
     }
     var le = true;
     if buf[8] == 73 && buf[9] == 77 { le = true; }
     else if buf[8] == 77 && buf[9] == 73 { le = false; }
     else { return MatArray { ok: false, rc: 3, .. }; }
-    let ver = core::u16_end(buf, 6, le);
+    let ver = datafile_mat_core::u16_end(buf, 6, le);
     if ver != 256 {
         return MatArray { ok: false, rc: 3, .. };
     }
-    let rows = core::u16_end(buf, 10, le);
-    let cols = core::u16_end(buf, 12, le);
+    let rows = datafile_mat_core::u16_end(buf, 10, le);
+    let cols = datafile_mat_core::u16_end(buf, 12, le);
     if rows <= 0 || cols <= 0 {
         return MatArray { ok: false, rc: 4, .. };
     }
