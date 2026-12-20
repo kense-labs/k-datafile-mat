@@ -1,0 +1,8 @@
+{
+  "scope": "MATLAB Level-5 (.mat) 数值工作区文件头解析，校验 \"MATLAB\" 标识、版本 0x0100、MI/IM 字节序与矩阵维度。",
+  "domain": "前缀、字节序标识、版本号与维度共 16 组 MAT 文件加载验证。",
+  "mutant": [
+    "    if ver != 256 {",
+    "    if ver == 0 {"
+  ]
+}
