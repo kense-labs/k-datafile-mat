@@ -1,6 +1,6 @@
 # k-datafile-mat
 
-K1927 · 数值工作区文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1927 · 数值工作区文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 MATLAB Level-5 (.mat) 数值工作区文件头解析，校验 "MATLAB" 标识、版本 0x0100、MI/IM 字节序与矩阵维度。
 
@@ -11,7 +11,7 @@ MATLAB Level-5 (.mat) 数值工作区文件头解析，校验 "MATLAB" 标识、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import datafile_mat;`：
 
 ```sh
-k add kense-labs/k-datafile-mat --version "^0.1.0"
+k add kense-labs/k-datafile-mat --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `5ed265000ded9cd020a0aa207a433fed97acd4ec`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `74e0cf3c6f67a02abe2a180c815b46f31eb7d27e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为MATLAB Level-5 (.mat) 数值工作区文件头解析，校验 "MATLAB" 标识、版本 0x0100、MI/IM 字节序与矩阵维度。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 3 个，为假的有 13 个。
 - 输入边界为前缀、字节序标识、版本号与维度共 16 组 MAT 文件加载验证。
