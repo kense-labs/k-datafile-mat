@@ -12,7 +12,7 @@ struct MatArray {
     elements:      i64  = 0,
 }
 
-fn mat_diagnostic(rc: i64) -> const u8[:] {
+inline fn mat_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_mat_header"; }
     if rc == 2 { return "invalid_mat_prefix"; }
@@ -20,7 +20,7 @@ fn mat_diagnostic(rc: i64) -> const u8[:] {
     return "invalid_matrix_dimensions";
 }
 
-fn load_array(buf: const u8[:]) -> MatArray {
+inline fn load_array(buf: const u8[:]) -> MatArray {
     // Compact MAT v5 header: [0..6]="MATLAB", [6..8]=ver(0x0100), [8..10]="IM"(LE) or "MI"(BE), [10..12]=rows, [12..14]=cols
     if buf.len < 14 {
         return MatArray { ok: false, rc: 1, .. };
